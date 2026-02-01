@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite LMS - Premium Learning Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Elite<span class="logo-accent">LMS</span></span>
+                </div>
+                <div class="nav-links" id="navLinks">
+                    <a href="#" onclick="showPage('home')">Home</a>
+                    <a href="#" onclick="showPage('courses')">Courses</a>
+                    <a href="#" onclick="showPage('dashboard')" id="dashboardLink" style="display:none;">Dashboard</a>
+                    <a href="#" onclick="showPage('instructor')" id="instructorLink" style="display:none;">Instructor</a>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn-login" id="loginBtn" onclick="showPage('login')">Login</button>
+                    <button class="btn-signup" id="signupBtn" onclick="showPage('signup')">Sign Up</button>
+                    <div class="user-menu" id="userMenu" style="display:none;">
+                        <img src="https://ui-avatars.com/api/?name=User&background=dc2626&color=fff" alt="User" class="user-avatar" id="userAvatar">
+                        <span id="userName">User</span>
+                        <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i></button>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="homePage" class="page active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+                <h1 class="hero-title">Master New Skills<br><span class="text-accent">Transform Your Future</span></h1>
+                <p class="hero-subtitle">Join thousands of students learning from world-class instructors</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="showPage('courses')">Browse Courses</button>
+                    <button class="btn-secondary" onclick="showPage('signup')">Start Free Trial</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>50K+</h3>
+                        <p>Students</p>
+                    </div>
+                    <div class="stat">
+                        <h3>200+</h3>
+                        <p>Courses</p>
+                    </div>
+                    <div class="stat">
+                        <h3>98%</h3>
+                        <p>Success Rate</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Courses -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Featured Courses</h2>
+                    <p>Explore our most popular courses</p>
+                </div>
+                <div class="courses-grid" id="featuredCourses"></div>
+                <div class="text-center" style="margin-top: 3rem;">
+                    <button class="btn-primary" onclick="showPage('courses')">View All Courses</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="section bg-dark">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Why Choose Elite LMS</h2>
+                    <p>Everything you need for successful online learning</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-video feature-icon"></i>
+                        <h3>HD Video Lessons</h3>
+                        <p>Crystal clear video content with lifetime access</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-certificate feature-icon"></i>
+                        <h3>Certificates</h3>
+                        <p>Earn certificates upon course completion</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-users feature-icon"></i>
+                        <h3>Expert Instructors</h3>
+                        <p>Learn from industry professionals</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-infinity feature-icon"></i>
+                        <h3>Lifetime Access</h3>
+                        <p>Learn at your own pace, anytime, anywhere</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Courses Page -->
+    <div id="coursesPage" class="page">
+        <section class="page-header">
+            <div class="container">
+                <h1>All Courses</h1>
+                <p>Discover your next learning adventure</p>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container">
+                <div class="courses-filters">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search courses..." id="searchInput">
+                    </div>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" onclick="filterCourses('all')">All</button>
+                        <button class="filter-btn" onclick="filterCourses('Development')">Development</button>
+                        <button class="filter-btn" onclick="filterCourses('Design')">Design</button>
+                        <button class="filter-btn" onclick="filterCourses('Business')">Business</button>
+                        <button class="filter-btn" onclick="filterCourses('Marketing')">Marketing</button>
+                    </div>
+                </div>
+                <div class="courses-grid" id="allCourses"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Course Learning Page -->
+    <div id="learningPage" class="page">
+        <div class="learning-layout">
+            <div class="lessons-sidebar" id="lessonsSidebar">
+                <div class="sidebar-header">
+                    <h3>Course Content</h3>
+                    <button class="close-sidebar" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="courseProgress" style="width: 0%"></div>
+                    </div>
+                    <span class="progress-text" id="progressText">0% Complete</span>
+                </div>
+                <div class="lessons-list" id="lessonsList"></div>
+            </div>
+            <div class="learning-main">
+                <button class="toggle-sidebar-btn" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="video-container">
+                    <video id="videoPlayer" controls>
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="lesson-content">
+                    <h2 id="lessonTitle">Introduction to Web Development</h2>
+                    <div class="lesson-meta">
+                        <span><i class="fas fa-clock"></i> <span id="lessonDuration">15:30</span></span>
+                        <span><i class="fas fa-user"></i> <span id="lessonInstructor">John Doe</span></span>
+                    </div>
+                    <div class="lesson-description" id="lessonDescription">
+                        <p>Welcome to the course! In this lesson, we'll cover the fundamentals of web development.</p>
+                    </div>
+                    <div class="lesson-resources">
+                        <h3>Resources</h3>
+                        <button class="btn-download"><i class="fas fa-download"></i> Download Notes (PDF)</button>
+                        <button class="btn-download"><i class="fas fa-download"></i> Source Code</button>
+                    </div>
+                    <div class="lesson-navigation">
+                        <button class="btn-secondary" onclick="previousLesson()"><i class="fas fa-arrow-left"></i> Previous</button>
+                        <button class="btn-primary" onclick="nextLesson()">Next <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="dashboardPage" class="page">
+        <section class="page-header">
+            <div class="container">
+                <h1>My Dashboard</h1>
+                <p>Track your learning progress</p>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container">
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-book"></i>
+                        <h3 id="enrolledCount">0</h3>
+                        <p>Enrolled Courses</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-certificate"></i>
+                        <h3 id="certificatesCount">0</h3>
+                        <p>Certificates</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <h3 id="hoursLearned">0</h3>
+                        <p>Hours Learned</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-trophy"></i>
+                        <h3 id="avgProgress">0%</h3>
+                        <p>Avg. Progress</p>
+                    </div>
+                </div>
+                <h2 class="section-title">My Courses</h2>
+                <div class="enrolled-courses" id="enrolledCourses"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Instructor Panel -->
+    <div id="instructorPage" class="page">
+        <section class="page-header">
+            <div class="container">
+                <h1>Instructor Dashboard</h1>
+                <p>Manage your courses and students</p>
+            </div>
+        </section>
+        <section class="section">
+            <div class="container">
+                <div class="instructor-tabs">
+                    <button class="tab-btn active" onclick="showTab('upload')">Upload Course</button>
+                    <button class="tab-btn" onclick="showTab('manage')">Manage Courses</button>
+                    <button class="tab-btn" onclick="showTab('students')">Students</button>
+                    <button class="tab-btn" onclick="showTab('analytics')">Analytics</button>
+                </div>
+                
+                <div id="uploadTab" class="tab-content active">
+                    <div class="upload-form">
+                        <h2>Upload New Course</h2>
+                        <form id="courseUploadForm">
+                            <div class="form-group">
+                                <label>Course Title</label>
+                                <input type="text" class="form-input" placeholder="Enter course title" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea class="form-input" rows="4" placeholder="Course description" required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Category</label>
+                                    <select class="form-input" required>
+                                        <option>Development</option>
+                                        <option>Design</option>
+                                        <option>Business</option>
+                                        <option>Marketing</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Price ($)</label>
+                                    <input type="number" class="form-input" placeholder="99.99" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Course Thumbnail URL</label>
+                                <input type="text" class="form-input" placeholder="https://example.com/image.jpg">
+                            </div>
+                            <button type="submit" class="btn-primary">Upload Course</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="manageTab" class="tab-content">
+                    <h2>Your Courses</h2>
+                    <div class="courses-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Course</th>
+                                    <th>Students</th>
+                                    <th>Revenue</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="instructorCoursesTable">
+                                <tr>
+                                    <td>Complete Web Development</td>
+                                    <td>1,234</td>
+                                    <td>$110,934</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td>
+                                        <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>JavaScript Mastery</td>
+                                    <td>892</td>
+                                    <td>$71,308</td>
+                                    <td><span class="badge badge-success">Active</span></td>
+                                    <td>
+                                        <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="studentsTab" class="tab-content">
+                    <h2>Student Management</h2>
+                    <div class="search-bar" style="margin-bottom: 2rem;">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search students...">
+                    </div>
+                    <div class="courses-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Email</th>
+                                    <th>Enrolled Courses</th>
+                                    <th>Progress</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>John Smith</td>
+                                    <td>john@example.com</td>
+                                    <td>3</td>
+                                    <td>75%</td>
+                                    <td>
+                                        <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon"><i class="fas fa-envelope"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Sarah Johnson</td>
+                                    <td>sarah@example.com</td>
+                                    <td>2</td>
+                                    <td>92%</td>
+                                    <td>
+                                        <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-icon"><i class="fas fa-envelope"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="analyticsTab" class="tab-content">
+                    <h2>Analytics Overview</h2>
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h3>Total Revenue</h3>
+                            <p class="analytics-value">$182,242</p>
+                            <span class="analytics-trend up">+12.5% from last month</span>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>Total Students</h3>
+                            <p class="analytics-value">2,126</p>
+                            <span class="analytics-trend up">+8.3% from last month</span>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>Course Completions</h3>
+                            <p class="analytics-value">1,543</p>
+                            <span class="analytics-trend up">+15.2% from last month</span>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>Avg. Rating</h3>
+                            <p class="analytics-value">4.8/5</p>
+                            <span class="analytics-trend up">+0.2 from last month</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <h2>Welcome Back</h2>
+                <p>Login to continue your learning journey</p>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" class="form-input" id="loginEmail" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" class="form-input" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="link">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn-primary btn-block">Login</button>
+                </form>
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="#" onclick="showPage('signup')" class="link">Sign up</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signupPage" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <h2>Create Account</h2>
+                <p>Start your learning journey today</p>
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" class="form-input" id="signupName" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" class="form-input" id="signupEmail" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" class="form-input" id="signupPassword" placeholder="Create a strong password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>I am a:</label>
+                        <select class="form-input" id="userRole" required>
+                            <option value="student">Student</option>
+                            <option value="instructor">Instructor</option>
+                        </select>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" required>
+                            <span>I agree to the Terms & Conditions</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-primary btn-block">Sign Up</button>
+                </form>
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#" onclick="showPage('login')" class="link">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Elite LMS</h3>
+                    <p>Empowering learners worldwide with premium online education.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Blog</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">FAQ</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for updates and special offers</p>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Your email">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Elite LMS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
